@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+
+{% block content %}
+<section class="about-section">
+    <div class="section-container">
+        <h1 class="section-title">About This Project</h1>
+
+        <div class="card">
+            <h2>🎯 Project Objective</h2>
+            <p>
+                This web application is a <strong>B.Tech CSE 5th Semester Mini Project</strong>.
+                It demonstrates how Convolutional Neural Networks (CNNs) can classify
+                cervical cell images from Pap smear slides and how <strong>Grad-CAM</strong>
+                (Gradient-weighted Class Activation Mapping) can make the model's
+                decision-making process visually interpretable.
+            </p>
+            <p>
+                The project combines deep learning, explainable AI, and web development
+                to create a full end-to-end research prototype.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>📚 Dataset: SIPaKMeD</h2>
+            <p>
+                The model is trained on the <strong>SIPaKMeD (Single Image Per class Kolkata Medical)</strong>
+                benchmark dataset, which contains ~4,049 microscopy images of individual Pap smear
+                cells across 5 categories:
+            </p>
+            <ul class="about-list">
+                <li><strong>Dyskeratotic</strong> — Abnormal cells with premature keratinisation</li>
+                <li><strong>Koilocytotic</strong> — HPV-associated cytopathic cells</li>
+                <li><strong>Metaplastic</strong> — Normal transformation zone cells</li>
+                <li><strong>Parabasal</strong> — Immature cells from lower epithelial layers</li>
+                <li><strong>Superficial-Intermediate</strong> — Mature normal squamous cells</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>🧠 Model Architecture</h2>
+            <p>
+                The CNN uses <strong>MobileNetV2</strong> as a feature extraction backbone
+                (pre-trained on ImageNet), followed by custom classification layers.
+                Transfer learning allows high accuracy with the relatively small SIPaKMeD dataset.
+            </p>
+            <ul class="about-list">
+                <li>Input: 224×224 RGB image, normalised to [0, 1]</li>
+                <li>Backbone: MobileNetV2 (frozen base layers)</li>
+                <li>Head: GlobalAveragePooling → Dense(256, ReLU) → Dropout → Dense(5, Softmax)</li>
+                <li>Loss: Categorical Cross-Entropy</li>
+                <li>Optimiser: Adam</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>🔥 Grad-CAM Explanation</h2>
+            <p>
+                <strong>Grad-CAM (Gradient-weighted Class Activation Mapping)</strong> computes
+                the gradient of the predicted class score with respect to the final
+                convolutional layer's feature maps. These gradients indicate which
+                spatial regions most influenced the classification.
+            </p>
+            <p>
+                The resulting heatmap is resized and overlaid on the original image.
+                <em>Warmer colours (red/yellow) indicate higher influence; cooler colours (blue)
+                indicate lower influence.</em>
+            </p>
+            <p class="note">
+                ⚠️ Highlighted regions reflect model attention, not clinical significance.
+                They are not proof of disease or abnormality.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>🛠️ Technology Stack</h2>
+            <div class="tech-grid">
+                <div class="tech-item"><strong>Backend</strong><span>Python Flask</span></div>
+                <div class="tech-item"><strong>Deep Learning</strong><span>TensorFlow / Keras</span></div>
+                <div class="tech-item"><strong>Explainability</strong><span>Grad-CAM</span></div>
+                <div class="tech-item"><strong>Image Processing</strong><span>Pillow, OpenCV</span></div>
+                <div class="tech-item"><strong>Frontend</strong><span>HTML5, CSS3, JavaScript</span></div>
+                <div class="tech-item"><strong>Training Platform</strong><span>Google Colab</span></div>
+                <div class="tech-item"><strong>Dataset</strong><span>SIPaKMeD (Kaggle)</span></div>
+                <div class="tech-item"><strong>Model Format</strong><span>.keras (TF 2.x)</span></div>
+            </div>
+        </div>
+
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Error{% endblock %}
+
+{% block content %}
+<section class="error-section">
+    <div class="section-container">
+        <div class="card error-card">
+            {% if error_type == "model_missing" %}
+                <div class="error-icon">🤖</div>
+                <h2>Model Not Available Yet</h2>
+                <p class="error-msg">
+                    The trained CNN model file (<code>models/pap_smear_cnn.keras</code>)
+                    has not been placed in the project yet.
+                </p>
+                <div class="error-steps">
+                    <h3>To fix this:</h3>
+                    <ol>
+                        <li>Open the Google Colab training notebook (<code>colab_training.ipynb</code>)</li>
+                        <li>Run all cells to train the model on the SIPaKMeD dataset</li>
+                        <li>Download <code>pap_smear_cnn.keras</code> from Colab</li>
+                        <li>Place it in the <code>models/</code> folder of this project</li>
+                        <li>Restart the Flask server and try again</li>
+                    </ol>
+                </div>
+            {% else %}
+                <div class="error-icon">⚠️</div>
+                <h2>Something Went Wrong</h2>
+                <p class="error-msg">
+                    An error occurred during image analysis.
+                    Please try again with a valid Pap smear image.
+                </p>
+            {% endif %}
+
+            <a href="{{ url_for('index') }}" class="btn btn-primary">← Back to Home</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

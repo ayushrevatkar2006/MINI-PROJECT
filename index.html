@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <span class="hero-badge">🎓 B.Tech Mini Project — 5th Semester</span>
+        <h1 class="hero-title">
+            Explainable AI for<br>
+            <span class="highlight">Pap Smear Cell Classification</span>
+        </h1>
+        <p class="hero-subtitle">
+            Upload a cervical cell microscopy image. Our trained CNN classifies
+            it into one of five cell types and generates a <strong>Grad-CAM heatmap</strong>
+            showing exactly which image regions influenced the prediction.
+        </p>
+        <div class="hero-tags">
+            <span class="tag">CNN</span>
+            <span class="tag">Grad-CAM</span>
+            <span class="tag">SIPaKMeD Dataset</span>
+            <span class="tag">MobileNetV2</span>
+            <span class="tag">Flask</span>
+        </div>
+    </div>
+</section>
+
+<!-- Upload Card -->
+<section class="upload-section">
+    <div class="card upload-card">
+        <div class="card-header">
+            <h2>📤 Upload Pap Smear Image</h2>
+            <p>Supported formats: JPG, JPEG, PNG &nbsp;|&nbsp; Max size: 10 MB</p>
+        </div>
+
+        <form id="upload-form" action="{{ url_for('predict_route') }}" method="POST" enctype="multipart/form-data">
+            <!-- Drop Zone -->
+            <div class="drop-zone" id="drop-zone">
+                <div class="drop-zone-inner" id="drop-zone-inner">
+                    <div class="drop-icon">🖼️</div>
+                    <p class="drop-text">Drag &amp; drop an image here</p>
+                    <p class="drop-subtext">or</p>
+                    <label for="image-input" class="btn btn-secondary">Browse Files</label>
+                    <input type="file" id="image-input" name="image"
+                           accept=".jpg,.jpeg,.png" class="file-input" required>
+                </div>
+            </div>
+
+            <!-- Preview Area (hidden until file selected) -->
+            <div class="preview-area" id="preview-area" style="display:none;">
+                <div class="preview-wrapper">
+                    <img id="preview-img" src="#" alt="Preview" class="preview-img">
+                    <div class="preview-info">
+                        <p class="preview-name" id="preview-name"></p>
+                        <p class="preview-size" id="preview-size"></p>
+                        <button type="button" id="remove-btn" class="btn btn-outline-sm">✕ Remove</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" id="submit-btn" class="btn btn-primary btn-lg" disabled>
+                    <span id="btn-text">🔍 Analyse Image</span>
+                    <span id="btn-loading" style="display:none;">⏳ Analysing…</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="how-section">
+    <div class="section-container">
+        <h2 class="section-title">How It Works</h2>
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-num">1</div>
+                <h3>Upload Image</h3>
+                <p>Select or drag a Pap smear microscopy image (JPG/PNG).</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num">2</div>
+                <h3>Preprocess</h3>
+                <p>Image is resized to 224×224 and normalised to match training conditions.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num">3</div>
+                <h3>CNN Classify</h3>
+                <p>MobileNetV2-based CNN predicts one of 5 Pap smear cell categories.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num">4</div>
+                <h3>Grad-CAM</h3>
+                <p>Heatmap highlights which image regions influenced the prediction.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Cell Classes Info -->
+<section class="classes-section">
+    <div class="section-container">
+        <h2 class="section-title">Cell Categories (SIPaKMeD Dataset)</h2>
+        <div class="classes-grid">
+            <div class="class-card">
+                <span class="class-icon">🔴</span>
+                <h4>Dyskeratotic</h4>
+                <p>Abnormal cells showing premature keratinisation.</p>
+            </div>
+            <div class="class-card">
+                <span class="class-icon">🟠</span>
+                <h4>Koilocytotic</h4>
+                <p>Cells showing cytopathic effects of HPV infection.</p>
+            </div>
+            <div class="class-card">
+                <span class="class-icon">🟡</span>
+                <h4>Metaplastic</h4>
+                <p>Normal transformation zone cells.</p>
+            </div>
+            <div class="class-card">
+                <span class="class-icon">🟢</span>
+                <h4>Parabasal</h4>
+                <p>Small immature cells from the lower epithelial layers.</p>
+            </div>
+            <div class="class-card">
+                <span class="class-icon">🔵</span>
+                <h4>Superficial-Intermediate</h4>
+                <p>Mature normal squamous cells from the upper layers.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
